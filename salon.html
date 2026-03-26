@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Grooming | Premium Salon Experience</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            DEFAULT: '#0B0C10', // Deep charcoal black
+                            surface: '#1F2833', // Lighter charcoal for cards
+                            lighter: '#2C353F'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37', // Premium gold
+                            light: '#F3E5AB',
+                            dark: '#AA8C2C'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Premium Effects -->
+    <style>
+        /* Glassmorphism */
+        .glass {
+            background: rgba(31, 40, 51, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(31, 40, 51, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Gold Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Glowing Button */
+        .btn-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Image Hover Overlay */
+        .img-overlay-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .img-overlay-container img {
+            transition: transform 0.5s ease;
+        }
+        
+        .img-overlay-container:hover img {
+            transform: scale(1.1);
+        }
+        
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 12, 16, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        
+        .img-overlay-container:hover .img-overlay {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0C10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #AA8C2C;
+        }
+
+        /* Hero Background with Blur Overlay */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(11, 12, 16, 0.7), rgba(11, 12, 16, 0.95));
+            backdrop-filter: blur(3px);
+        }
+
+        /* Map Grayscale Filter */
+        .map-container iframe {
+            filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. Navbar (Sticky) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#home" class="text-2xl font-serif font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-scissors text-gold"></i>
+                    Luxe<span class="text-gold">Grooming</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="hover:text-gold transition-colors text-sm font-medium tracking-wide">Home</a>
+                    <a href="#about" class="hover:text-gold transition-colors text-sm font-medium tracking-wide">About</a>
+                    <a href="#services" class="hover:text-gold transition-colors text-sm font-medium tracking-wide">Services</a>
+                    <a href="#pricing" class="hover:text-gold transition-colors text-sm font-medium tracking-wide">Pricing</a>
+                    <a href="#gallery" class="hover:text-gold transition-colors text-sm font-medium tracking-wide">Gallery</a>
+                    <a href="#contact" class="hover:text-gold transition-colors text-sm font-medium tracking-wide">Contact</a>
+                    <a href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20an%20appointment" target="_blank" class="bg-gold text-dark px-5 py-2 rounded-sm font-semibold hover:bg-white transition-colors btn-glow text-sm">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gold focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden glass absolute top-full left-0 w-full border-t border-gray-800 flex flex-col items-center py-6 space-y-6">
+            <a href="#home" class="mobile-link text-white hover:text-gold font-medium">Home</a>
+            <a href="#about" class="mobile-link text-white hover:text-gold font-medium">About</a>
+            <a href="#services" class="mobile-link text-white hover:text-gold font-medium">Services</a>
+            <a href="#pricing" class="mobile-link text-white hover:text-gold font-medium">Pricing</a>
+            <a href="#gallery" class="mobile-link text-white hover:text-gold font-medium">Gallery</a>
+            <a href="#contact" class="mobile-link text-white hover:text-gold font-medium">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center hero-bg">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16" data-aos="fade-up" data-aos-duration="1000">
+            <p class="text-gold tracking-[0.2em] uppercase text-sm font-semibold mb-4">Welcome to the Gentlemen's Club</p>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white leading-tight mb-6">
+                Premium Grooming <br> <span class="text-gradient-gold italic">Experience</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 font-light max-w-2xl mx-auto">
+                Style. Precision. Confidence. Elevate your look with master barbers in a luxurious environment.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20an%20appointment" target="_blank" class="bg-gold text-dark px-8 py-4 rounded-sm font-bold text-lg hover:bg-white transition-colors btn-glow flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Book on WhatsApp
+                </a>
+                <a href="#services" class="border border-gold text-gold px-8 py-4 rounded-sm font-bold text-lg hover:bg-gold hover:text-dark transition-colors flex items-center justify-center">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <a href="#about" class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 text-white/50 hover:text-gold transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- 3. About Section -->
+    <section id="about" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-gold tracking-[0.2em] uppercase text-xs font-semibold mb-2">The Heritage</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">More than just a haircut. <br>It's a <span class="text-gradient-gold">Ritual.</span></h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        We provide top-class grooming services combining traditional barbering techniques with modern styling. Our expert stylists are dedicated to giving you not just a look, but a feeling of absolute confidence.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Step into our sanctuary, relax with a complimentary beverage, and let our master craftsmen redefine your personal style in an impeccably hygienic and luxurious setting.
+                    </p>
+                    
+                    <div class="flex items-center gap-6">
+                        <div class="text-center">
+                            <h4 class="text-3xl font-serif text-gold font-bold">10+</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Years Exp.</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-800"></div>
+                        <div class="text-center">
+                            <h4 class="text-3xl font-serif text-gold font-bold">5k+</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left">
+                    <div class="absolute -inset-4 border border-gold/30 translate-x-4 translate-y-4 rounded-sm"></div>
+
+
+
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop" alt="Barber at work" class="relative z-10 rounded-sm shadow-2xl shadow-black/50 w-full h-auto object-cover">
+
+
+
+                </div>
+            </div>
+
+            <!-- Mini Features -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24">
+                <div class="glass-card p-8 rounded-sm text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-dark.surface border border-gold/20 rounded-full flex items-center justify-center mx-auto mb-6 text-gold text-2xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-xl mb-3">Expert Stylists</h4>
+                    <p class="text-gray-400 text-sm">Master barbers trained in both classic and contemporary grooming techniques.</p>
+                </div>
+                <div class="glass-card p-8 rounded-sm text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-dark.surface border border-gold/20 rounded-full flex items-center justify-center mx-auto mb-6 text-gold text-2xl">
+                        <i class="fa-solid fa-pump-soap"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-xl mb-3">Strict Hygiene</h4>
+                    <p class="text-gray-400 text-sm">Hospital-grade sanitization of all tools and stations between every single client.</p>
+                </div>
+                <div class="glass-card p-8 rounded-sm text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-dark.surface border border-gold/20 rounded-full flex items-center justify-center mx-auto mb-6 text-gold text-2xl">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-xl mb-3">Premium Quality</h4>
+                    <p class="text-gray-400 text-sm">We use only the finest, industry-leading hair and skin care products.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Services Section -->
+    <section id="services" class="py-24 bg-[#08090C] relative border-t border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-gold tracking-[0.2em] uppercase text-xs font-semibold mb-2">Our Offerings</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold text-white">Grooming <span class="text-gradient-gold">Services</span></h3>
+                <div class="w-24 h-1 bg-gold mx-auto mt-6 opacity-50"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded-sm group flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="0">
+
+
+
+                    <img src="https://img.icons8.com/ios-filled/100/D4AF37/scissors.png" alt="Haircut" class="w-16 h-16 mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+
+
+
+                    <h4 class="text-white font-serif text-2xl mb-3">Classic Haircut</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Tailored consultation, precision cut, neck shave, and premium styling finish.</p>
+                    <span class="text-gold font-bold tracking-wider border-b border-gold/30 pb-1">From ₹150</span>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded-sm group flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+
+
+
+                    <img src="https://img.icons8.com/ios-filled/100/D4AF37/mustache.png" alt="Beard" class="w-16 h-16 mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+
+
+
+                    <h4 class="text-white font-serif text-2xl mb-3">Beard Styling</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Hot towel wrap, precise line-up, trimming, and finishing with premium beard oils.</p>
+                    <span class="text-gold font-bold tracking-wider border-b border-gold/30 pb-1">From ₹100</span>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded-sm group flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+
+
+
+                    <img src="https://img.icons8.com/ios-filled/100/D4AF37/spa-flower.png" alt="Facial" class="w-16 h-16 mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+
+
+
+                    <h4 class="text-white font-serif text-2xl mb-3">Charcoal Facial</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Deep cleansing, exfoliation, blackhead removal, and a relaxing facial massage.</p>
+                    <span class="text-gold font-bold tracking-wider border-b border-gold/30 pb-1">From ₹299</span>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card p-8 rounded-sm group flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+
+
+
+                    <img src="https://img.icons8.com/ios-filled/100/D4AF37/comb.png" alt="Hair Spa" class="w-16 h-16 mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+
+
+
+                    <h4 class="text-white font-serif text-2xl mb-3">Luxury Hair Spa</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Nourishing scalp treatment, deep conditioning mask, and extended head massage.</p>
+                    <span class="text-gold font-bold tracking-wider border-b border-gold/30 pb-1">From ₹450</span>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card p-8 rounded-sm group flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="400">
+
+
+
+                    <img src="https://img.icons8.com/ios-filled/100/D4AF37/hair-brush.png" alt="Coloring" class="w-16 h-16 mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+
+
+
+                    <h4 class="text-white font-serif text-2xl mb-3">Hair Coloring</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Global color, highlights, or subtle grey blending using ammonia-free premium dyes.</p>
+                    <span class="text-gold font-bold tracking-wider border-b border-gold/30 pb-1">From ₹599</span>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card p-8 rounded-sm group flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="500">
+
+
+
+                    <img src="https://img.icons8.com/ios-filled/100/D4AF37/massage.png" alt="Massage" class="w-16 h-16 mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+
+
+
+                    <h4 class="text-white font-serif text-2xl mb-3">Head & Neck Massage</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Relieve stress with a 20-minute therapeutic pressure-point massage.</p>
+                    <span class="text-gold font-bold tracking-wider border-b border-gold/30 pb-1">From ₹199</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Pricing Section -->
+    <section id="pricing" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-gold tracking-[0.2em] uppercase text-xs font-semibold mb-2">Clear & Transparent</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold text-white">Pricing <span class="text-gradient-gold">Packages</span></h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
+                
+                <!-- Basic Plan -->
+                <div class="bg-dark.surface border border-gray-800 rounded-lg p-8 text-center transition-transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="0">
+                    <h4 class="text-xl font-serif text-white mb-2">Essential</h4>
+                    <div class="flex justify-center items-baseline mb-6">
+                        <span class="text-3xl font-bold text-white">₹</span>
+                        <span class="text-5xl font-bold text-white">150</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-8">Perfect for a quick, sharp maintenance cut.</p>
+                    <ul class="text-gray-300 text-sm space-y-4 mb-8 text-left">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Precision Haircut</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Hair Wash</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Blow Dry & Style</li>
+                        <li class="flex items-center gap-3 text-gray-600"><i class="fa-solid fa-times"></i> Beard Trim</li>
+                        <li class="flex items-center gap-3 text-gray-600"><i class="fa-solid fa-times"></i> Mini Facial</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20the%20Essential%20Package" target="_blank" class="block w-full py-3 border border-gold text-gold hover:bg-gold hover:text-dark transition-colors rounded-sm font-semibold">Book Essential</a>
+                </div>
+
+                <!-- Popular Plan -->
+                <div class="bg-[#151a21] border border-gold rounded-lg p-10 text-center relative transform md:scale-110 z-10 btn-glow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gold text-dark px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Most Popular</div>
+                    <h4 class="text-2xl font-serif text-white mb-2 text-gradient-gold">Gentleman</h4>
+                    <div class="flex justify-center items-baseline mb-6">
+                        <span class="text-3xl font-bold text-gold">₹</span>
+                        <span class="text-5xl font-bold text-gold">250</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-8">The complete styling package for the modern man.</p>
+                    <ul class="text-gray-300 text-sm space-y-4 mb-8 text-left">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Precision Haircut</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Premium Hair Wash</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Blow Dry & Style</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Beard Trim & Style</li>
+                        <li class="flex items-center gap-3 text-gray-600"><i class="fa-solid fa-times"></i> Mini Facial</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20the%20Gentleman%20Package" target="_blank" class="block w-full py-4 bg-gold text-dark hover:bg-white transition-colors rounded-sm font-bold text-lg shadow-[0_0_15px_rgba(212,175,55,0.4)]">Book Gentleman</a>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="bg-dark.surface border border-gray-800 rounded-lg p-8 text-center transition-transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="text-xl font-serif text-white mb-2">Royal Luxe</h4>
+                    <div class="flex justify-center items-baseline mb-6">
+                        <span class="text-3xl font-bold text-white">₹</span>
+                        <span class="text-5xl font-bold text-white">499</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-8">The ultimate relaxation and grooming session.</p>
+                    <ul class="text-gray-300 text-sm space-y-4 mb-8 text-left">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Precision Haircut</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Spa Hair Wash</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Beard Trim & Style</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Charcoal Facial</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> Head Massage (15m)</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20the%20Royal%20Luxe%20Package" target="_blank" class="block w-full py-3 border border-gold text-gold hover:bg-gold hover:text-dark transition-colors rounded-sm font-semibold">Book Royal Luxe</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Gallery Section -->
+    <section id="gallery" class="py-24 bg-[#08090C] border-t border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-up">
+                <div>
+                    <h2 class="text-gold tracking-[0.2em] uppercase text-xs font-semibold mb-2">Portfolio</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif font-bold text-white">Our <span class="text-gradient-gold">Masterpieces</span></h3>
+                </div>
+                <div class="mt-4 md:mt-0 text-gray-400 flex items-center gap-2">
+                    <i class="fa-brands fa-instagram text-gold text-xl"></i> 
+                    <a href="#" class="hover:text-gold transition-colors">@luxegrooming_salon</a>
+                </div>
+            </div>
+
+            <!-- Image Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Image 1 -->
+                <div class="col-span-2 row-span-2 img-overlay-container rounded-sm" data-aos="zoom-in" data-aos-delay="0">
+
+
+
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=2072&auto=format&fit=crop" alt="Salon Interior" class="w-full h-full object-cover min-h-[400px]">
+
+
+
+                    <div class="img-overlay">
+                        <div>
+                            <h4 class="text-white font-serif text-2xl">Premium Interior</h4>
+                            <p class="text-gold text-sm">Relax in luxury</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 2 -->
+                <div class="img-overlay-container rounded-sm" data-aos="zoom-in" data-aos-delay="100">
+
+
+
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1974&auto=format&fit=crop" alt="Haircut Style" class="w-full h-full object-cover min-h-[200px]">
+
+
+
+                    <div class="img-overlay">
+                        <div>
+                            <h4 class="text-white font-serif text-lg">Fade Cut</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 3 -->
+                <div class="img-overlay-container rounded-sm" data-aos="zoom-in" data-aos-delay="200">
+
+
+
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2070&auto=format&fit=crop" alt="Beard Trim" class="w-full h-full object-cover min-h-[200px]">
+
+
+
+                    <div class="img-overlay">
+                        <div>
+                            <h4 class="text-white font-serif text-lg">Beard Styling</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 4 -->
+                <div class="img-overlay-container rounded-sm" data-aos="zoom-in" data-aos-delay="300">
+
+
+
+                    <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?q=80&w=1974&auto=format&fit=crop" alt="Tools" class="w-full h-full object-cover min-h-[200px]">
+
+
+
+                    <div class="img-overlay">
+                        <div>
+                            <h4 class="text-white font-serif text-lg">Precision Tools</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 5 -->
+                <div class="img-overlay-container rounded-sm" data-aos="zoom-in" data-aos-delay="400">
+
+
+
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop" alt="Styling" class="w-full h-full object-cover min-h-[200px]">
+
+
+
+                    <div class="img-overlay">
+                        <div>
+                            <h4 class="text-white font-serif text-lg">Classic Pompadour</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Why Choose Us -->
+    <section id="why-us" class="py-24 bg-dark relative overflow-hidden">
+        <!-- Background Accent -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 flex items-center justify-center" data-aos="fade-right">
+
+                    <div class="bg-dark.surface p-10 md:p-14 border border-gold/30 rounded-sm z-20 shadow-2xl shadow-black/50 w-full max-w-lg text-center glass-card">
+                        <div class="text-3xl md:text-4xl text-gold mb-6 space-x-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-white font-serif text-2xl md:text-3xl leading-relaxed mb-6">"Easily the best salon in town! Premium service and unmatched attention to detail."</p>
+                        <div class="w-12 h-1 bg-gold mx-auto mb-6 opacity-50"></div>
+                        <p class="text-gold tracking-widest uppercase text-sm font-bold">- Rahul S.</p>
+                    </div>
+
+                </div>
+
+                <div class="order-1 lg:order-2" data-aos="fade-left">
+                    <h2 class="text-gold tracking-[0.2em] uppercase text-xs font-semibold mb-2">Our Standards</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif font-bold text-white mb-10">Why Choose <span class="text-gradient-gold">Us?</span></h3>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-[#151a21] border border-gold/30 rounded-full flex items-center justify-center text-gold text-xl">
+                                01
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif text-white mb-2">Experienced Barbers</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Our team consists of handpicked professionals with years of experience in modern and classic grooming.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-[#151a21] border border-gold/30 rounded-full flex items-center justify-center text-gold text-xl">
+                                02
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif text-white mb-2">Affordable Premium</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Experience a high-end, luxurious salon environment without the intimidating price tags.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-[#151a21] border border-gold/30 rounded-full flex items-center justify-center text-gold text-xl">
+                                03
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif text-white mb-2">Immaculate Hygiene</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">We use UV sterilizers and fresh disposable items for every client. Your safety and health are our priority.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-[#151a21] border border-gold/30 rounded-full flex items-center justify-center text-gold text-xl">
+                                04
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif text-white mb-2">Trendy & Classic Styles</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Whether you want a modern textured crop or a classic slick-back, we execute it with precision.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Location & 9. Contact Section -->
+    <section id="contact" class="py-0 flex flex-col lg:flex-row min-h-[600px] border-t border-gray-800/50">
+        
+        <!-- Left: Contact Info -->
+        <div class="w-full lg:w-1/2 bg-[#08090C] py-20 px-8 lg:px-20 flex flex-col justify-center relative">
+            <div data-aos="fade-up">
+                <h2 class="text-gold tracking-[0.2em] uppercase text-xs font-semibold mb-2">Get in Touch</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold text-white mb-10">Visit Our <span class="text-gradient-gold">Studio</span></h3>
+                
+                <div class="space-y-8 mb-12">
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-location-dot text-gold text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="text-white text-lg font-medium mb-1">Location</h4>
+                            <p class="text-gray-400">Shop No. 5, Premium Plaza<br>Linking Road, Bandra West<br>Mumbai, MH 400050</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-clock text-gold text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="text-white text-lg font-medium mb-1">Working Hours</h4>
+                            <p class="text-gray-400">Mon - Sun: 10:00 AM - 9:00 PM<br><span class="text-gold text-sm italic">Open all days</span></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-phone text-gold text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="text-white text-lg font-medium mb-1">Call Us</h4>
+                            <p class="text-gray-400">+91 98765 43210</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Big WhatsApp CTA -->
+                <a href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20an%20appointment" target="_blank" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 bg-[#25D366] text-white rounded-sm font-bold text-lg hover:bg-[#1DA851] transition-colors btn-glow shadow-[0_0_20px_rgba(37,211,102,0.3)]">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Map Embed -->
+        <div class="w-full lg:w-1/2 h-[400px] lg:h-auto map-container relative">
+            <!-- Google Maps Iframe Placeholder -->
+            <iframe 
+                src="https://maps.google.com/maps?q=Bandra%20West,%20Mumbai&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                class="absolute inset-0 object-cover">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="bg-dark border-t border-gray-800 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+            
+            <a href="#home" class="text-3xl font-serif font-bold text-white flex items-center gap-2 mb-6">
+                <i class="fa-solid fa-scissors text-gold"></i>
+                Luxe<span class="text-gold">Grooming</span>
+            </a>
+
+            <div class="flex space-x-6 mb-8">
+                <a href="#" class="w-10 h-10 rounded-full bg-[#151a21] flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold transition-all duration-300">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-[#151a21] flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold transition-all duration-300">
+                    <i class="fa-brands fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-[#151a21] flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold transition-all duration-300">
+                    <i class="fa-brands fa-twitter text-xl"></i>
+                </a>
+            </div>
+
+            <p class="text-gray-500 text-sm">
+                &copy; 2024 Luxe Grooming Salon. All Rights Reserved. <br>
+                <span class="text-xs mt-2 block opacity-50">Designed for Premium Salons</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true, // whether animation should happen only once - while scrolling down
+            offset: 100, // offset (in px) from the original trigger point
+        });
+
+        // Navbar Scroll Effect (Glassmorphism on scroll)
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+                navbar.classList.replace('py-4', 'py-2');
+            } else {
+                navbar.classList.remove('glass');
+                navbar.classList.replace('py-2', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
